@@ -77,7 +77,7 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/main/README_CN.md
 
 在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。部署使用 GitHub 自动提供的短期令牌，无需添加个人访问令牌或其他 Secret。
 
-站点地址：[https://at-petadmin.github.io/At-Pet_Website/](https://at-petadmin.github.io/At-Pet_Website/)。工作流从 Pages 配置读取域名与子路径，同时传给构建与链接检查，确保资源、导航、搜索和 canonical URL 使用相同路径。只有检查通过的构建产物才会进入部署步骤。
+官网地址：[https://www.atpet.org/](https://www.atpet.org/)。工作流从 Pages 配置读取域名与子路径，同时传给构建与链接检查，确保资源、导航、搜索和 canonical URL 使用相同路径。只有检查通过的构建产物才会进入部署步骤。
 
 ### 其他静态托管
 
