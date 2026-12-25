@@ -1,14 +1,14 @@
 ---
 title: 动画与 pet.json
-description: 用一份 JSON，把精灵表里的每个动作交给桌宠。
+description: 2.0 兼容 pet.json 的精灵表、动画、方向与帧率配置。
 section: 桌宠指南
 order: 6
-source: https://github.com/At-PetAdmin/At-Pet/blob/main/README_CN.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md
 ---
 
 ## 一个基础配置
 
-下面的示例假设精灵表每帧为 128 × 128 像素，每行放置 4 帧，前三行分别为空闲、行走和睡眠。根据你的实际图片调整这些数值。
+以下示例为 512 × 384 图片，每帧 128 × 128，三行各四帧。
 
 ```json
 {
@@ -23,10 +23,7 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/main/README_CN.md
     "walk": { "row": 1, "frames": 4 },
     "sleep": { "row": 2, "frames": 4, "fps": 4 }
   },
-  "animationGroups": {
-    "rest": ["idle", "sleep"]
-  },
-  "quotes": ["我在这儿陪你。", "记得休息一下！"]
+  "quotes": ["我在这儿陪你。"]
 }
 ```
 
@@ -34,52 +31,33 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/main/README_CN.md
 
 | 字段 | 用途 |
 | --- | --- |
-| `name` | 桌宠名称 |
-| `sprite` | 精灵表文件名，也接受 `spriteSheet` |
-| `cell` | 单帧宽高，支持数组或带 `width` / `height` 的对象 |
-| `scale` | 显示缩放比例 |
-| `fps` | 全局默认帧率 |
-| `defaultAnimation` | 默认动画名称 |
-| `animations` | 动画名称与帧配置的映射 |
+| name | 桌宠名称，最多 100 字符 |
+| sprite | 同一目录的图片名 |
+| cell | 单帧宽高，默认 128 × 128 |
+| scale | 显示缩放 0.25–8，实际边长限制 80–480 像素 |
+| fps | 默认帧率 1–30，默认 8 |
+| defaultAnimation | 缺省动画，默认为 idle 或第一个动画 |
+| animations | 动画名到帧配置的映射 |
+| quotes | 戳一戳的备用语录 |
 
-也可以用 `frameWidth` 和 `frameHeight` 指定帧尺寸。
+行号和帧索引从 0 开始。每个动画可以设置 `row` 加连续 `frames` 数量、显式 `frames` 数组，或首尾均包含的 `start` / `end`。支持各动画独立 fps；最多 256 帧，跳过图片外的帧。
 
-## 行、帧与速度
+## 动画名称
 
-`row` 从 **0** 开始，`frames` 表示该行连续帧数。每个动画可以独立设置 `fps`（1–30），未设置时继承全局值。
-
-还支持旧式包含首尾的 `start` / `end` 范围，或显式帧索引数组。显式索引从 0 开始，按精灵表的行优先顺序计数。
-
-```json
-{
-  "walk": { "frames": [12, 13, 14, 15, 16, 17], "fps": 10 }
-}
-```
-
-你也可以在应用设置中的桌宠预览里，为每只桌宠的每个动画调速。该偏好保存在应用设置中，不会修改导入的 `pet.json`。
-
-## 常用动画名称
-
-| 名称 | 对应状态 |
+| 名称 | 状态 |
 | --- | --- |
-| `idle` / `walk` / `sleep` | 空闲、行走、睡眠 |
-| `thinking` / `work` / `review` | 思考、工作、审阅 |
-| `tool` / `permission` | 工具执行、权限请求 |
-| `done` / `cancelled` / `error` | 完成、取消、错误 |
-| `interact` | 互动 |
+| idle / walk / sleep | 空闲、移动、睡眠 |
+| walkLeft / walkRight | 左右方向专用行走 |
+| interact | 戳一戳 |
+| thinking / tool | 思考、调用工具 |
+| work / review | MCP 或 API 上报的工作、审阅 |
+| permission | 等待权限 |
+| done / cancelled / error | 完成、取消、错误 |
 
-缺少对应动画时不必放置空白行。上游会跳过缺失的动画，并保留上一帧；语录仍可显示。
+所有动画可选，缺失时回退到 defaultAnimation。共用 walk 画成朝右，向左时镜像；方向专用动画不会额外镜像。
 
-## 左右行走
+## 旧格式兼容
 
-可以定义 `walkLeft` 与 `walkRight`，也接受 `walk_left` / `walk_right` 或 `walk-left` / `walk-right`。
+支持 spriteSheet、frameWidth / frameHeight、pokeQuotes 等旧字段；row_counts 的固定顺序为 idle、walk、sleep、thinking、work、review、error、done、cancelled、tool、interact、permission。2.0 不再使用 animationGroups（例如 rest 轮换组）。新素材优先采用具名 animations。
 
-方向专用动画会按原图绘制，不会额外镜像。没有专用动画时回退到 `walk`，向左移动会镜像共用动画，因此共用的 `walk` 应画成朝右。行走方向优先于鼠标注视带来的翻转。
-
-## 休息动画组
-
-`animationGroups.rest` 可让桌宠在空闲时轮换动画，例如 `idle` 与 `sleep`。它会每隔 8–20 秒切换一次，并保持 3.5–9 秒；不存在的动画名称会被忽略。
-
-`rest` 支持逗号分隔的字符串、名称数组，或包含 `name` 字段的对象数组。
-
-上游也兼容 `row_counts`，其行顺序依次为 idle、walk、sleep、thinking、work、review、error、done、cancelled、tool、interact。新配置建议使用具名的 `animations`，方便核对每个动作。
+可在桌宠库预览并设置不同动作的帧率；示例与限制参见 [上游宠物格式](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md)。

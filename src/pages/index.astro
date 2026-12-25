@@ -5,7 +5,7 @@ import { url, docUrl, repository, getDocs, sections } from '../lib/site';
 const docs = await getDocs();
 const trails = [
   { icon: 'download', title: '第一次见面', text: '下载、启动，把第一只桌宠带到桌面。', id: 'installation', label: '开始安装' },
-  { icon: 'pet', title: '认识你的桌宠', text: '戳一戳、挂在窗口上，或召唤全员上班。', id: 'interaction', label: '了解日常互动' },
+  { icon: 'pet', title: '认识你的桌宠', text: '戳一戳、拖动桌宠，或让它陪着 Agent 工作。', id: 'interaction', label: '了解日常互动' },
   { icon: 'plug', title: '一起工作', text: '接收 Agent 事件，让工作状态变得看得见。', id: 'agents', label: '连接你的 Agent' },
 ];
 ---
@@ -17,19 +17,19 @@ const trails = [
         <h1 id="hero-title">桌面上，<br />多一个小伙伴</h1>
         <p class="hero-description">让桌宠陪你写代码、等任务，也陪你休息片刻。<br class="desktop-break" />从第一次见面，到一起工作，从这里开始。</p>
         <div class="hero-actions"><a class="button primary" href={docUrl('installation')}>开始使用 <Icon name="arrow" size={18} /></a><a class="button secondary" href={`${repository}/releases/latest`}><Icon name="download" size={18} /> 下载 At-Pet</a></div>
-        <p class="platform-note"><span class="windows-mark" aria-hidden="true">⊞</span> Windows 10 / 11 <span>支持 amd64 与 ARM64</span></p>
+        <p class="platform-note"><span class="windows-mark" aria-hidden="true">⊞</span> Windows x64 / ARM64 <span>2.0 · WinUI 3 / .NET 11</span></p>
       </div>
       <div class="hero-scene" aria-label="At-Pet 桌面陪伴示意">
         <div class="scene-window">
           <div class="scene-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>今天也一起加油</span><span aria-hidden="true">⌑</span></div>
           <div class="scene-content">
-            <span class="scene-file"><Icon name="code" size={15} /> companion.cpp</span>
+            <span class="scene-file"><Icon name="code" size={15} /> Companion.cs</span>
             <div class="scene-code" aria-hidden="true">
-              <span><i>01</i><em>struct</em> Companion &#123;</span>
-              <span><i>02</i>　<em>const char*</em> name = <b>"At-Pet"</b>;</span>
+              <span><i>01</i><em>class</em> Companion &#123;</span>
+              <span><i>02</i>　<em>string</em> name = <b>"At-Pet"</b>;</span>
               <span><i>03</i>　<em>bool</em> here = <em>true</em>;</span>
               <span><i>04</i>　<em>bool</em> withYou = <em>true</em>;</span>
-              <span><i>05</i>&#125;;</span>
+              <span><i>05</i>&#125;</span>
             </div>
             <div class="scene-status"><span class="status-dot"></span> 准备好，陪你开始下一件事。</div>
           </div>
