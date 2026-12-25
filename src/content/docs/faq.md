@@ -8,7 +8,7 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/README_CN.md
 
 ## macOS 和 Linux 能用吗
 
-2.0.0 正式桌面包为 Windows x64 / ARM64。Windows 10 1809 及以上是目标，但该版本仍需 Windows 10 真机验证。macOS 是 [#50](https://github.com/At-PetAdmin/At-Pet/issues/50) 中的后续工作，不代表已发布；官网可在其他平台浏览。
+2.0.0 正式桌面包为 Windows x64 / ARM64。兼容 Windows 10 / 11；Windows 10 目前仅测试最终版本 22H2，其他版本尚未验证。macOS 是 [#50](https://github.com/At-PetAdmin/At-Pet/issues/50) 中的后续工作，不代表已发布；官网可在其他平台浏览。
 
 ## 找不到桌宠或无法启动
 

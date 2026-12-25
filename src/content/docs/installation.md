@@ -15,7 +15,7 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/releases/v2.0.0.m
 | Intel / AMD Windows x64 | At-Pet-windows-amd64.zip |
 | Windows on ARM | At-Pet-windows-arm64.zip |
 
-在 Windows 设置 → 系统 → 系统信息查看系统类型。Windows 10 1809 及以上是目标版本，但 2.0.0 尚未完成 Windows 10 真机验证；Windows 11 是主要平台。macOS 尚无正式包。如果未来发行版提供安装程序，请以该版本的发布说明为准，不要把安装程序与便携包混用。
+在 Windows 设置 → 系统 → 系统信息查看系统类型。At-Pet 兼容 Windows 10 / 11；Windows 10 目前仅测试了最终版本 22H2，其他 Windows 10 版本尚未验证。macOS 尚无正式包。如果未来发行版提供安装程序，请以该版本的发布说明为准，不要把安装程序与便携包混用。
 
 ## 解压并启动
 

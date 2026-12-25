@@ -30,6 +30,6 @@ At-Pet 2.0 是使用 C# 15、.NET 11 和 WinUI 3 构建的 Windows 桌宠。桌�
 
 ## 版本与平台
 
-本网站主要说明 **2.0.0 Windows 正式版**。Windows 11 和 Windows 10 1809 及以上是目标，Windows 10 真机验证仍需完善。正式版提供 x64 和 ARM64，macOS 的窗口、原生集成和发布工作仍由 [Issue #50](https://github.com/At-PetAdmin/At-Pet/issues/50) 跟踪，并非已经发布。保留的 Avalonia 兼容客户端见 [构建与贡献](../development/)。
+本网站主要说明 **2.0.0 Windows 正式版**。兼容 Windows 10 / 11；Windows 10 目前仅在最终版本 22H2 上进行了测试，其他 Windows 10 版本尚未验证。正式版提供 x64 和 ARM64，macOS 的窗口、原生集成和发布工作仍由 [Issue #50](https://github.com/At-PetAdmin/At-Pet/issues/50) 跟踪，并非已经发布。保留的 Avalonia 兼容客户端见 [构建与贡献](../development/)。
 
 At-Pet 使用 [MIT 许可证](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/LICENSE)。内置 Octocat 桌宠为同人作品，与 GitHub 无关。具体行为以 [对应版本的上游文档](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/README_CN.md) 为准。
