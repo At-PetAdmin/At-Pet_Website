@@ -1,0 +1,51 @@
+{
+  "updatedAt": "2026-12-26T13:10:07.189Z",
+  "repositories": [
+    {
+      "id": "core",
+      "label": "At-Pet 母项目",
+      "repo": "At-PetAdmin/At-Pet",
+      "url": "https://github.com/At-PetAdmin/At-Pet",
+      "contributors": [
+        {
+          "login": "Ni-ShuWu",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/244278052?v=4",
+          "profileUrl": "https://github.com/Ni-ShuWu",
+          "contributions": 137
+        },
+        {
+          "login": "kelai141",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/252583569?v=4",
+          "profileUrl": "https://github.com/kelai141",
+          "contributions": 32
+        },
+        {
+          "login": "Flyrder",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/106471753?v=4",
+          "profileUrl": "https://github.com/Flyrder",
+          "contributions": 3
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "label": "At-Pet_Website 文档站",
+      "repo": "At-PetAdmin/At-Pet_Website",
+      "url": "https://github.com/At-PetAdmin/At-Pet_Website",
+      "contributors": [
+        {
+          "login": "Ni-ShuWu",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/244278052?v=4",
+          "profileUrl": "https://github.com/Ni-ShuWu",
+          "contributions": 8
+        },
+        {
+          "login": "kelai141",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/252583569?v=4",
+          "profileUrl": "https://github.com/kelai141",
+          "contributions": 4
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@ name: Deploy documentation to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +45,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           npm run build
           npm run verify

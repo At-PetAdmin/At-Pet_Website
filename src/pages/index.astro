@@ -2,7 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { url, docUrl, repository, editUrl, getDocs, sections } from '../lib/site';
+import contributorsData from '../data/contributors.json';
 const docs = await getDocs();
+const contributorGroups = contributorsData.repositories;
+const uniqueContributorCount = new Set(
+  contributorGroups.flatMap(group => group.contributors.map(person => person.login.toLowerCase())),
+).size;
 const trails = [
   { icon: 'download', title: '第一次见面', text: '下载安装程序、启动，把第一只桌宠带到桌面。', id: 'installation', label: '开始安装' },
   { icon: 'pet', title: '认识你的桌宠', text: '戳一戳、拖动桌宠，或让它陪着 Agent 工作。', id: 'interaction', label: '了解日常互动' },
@@ -70,6 +75,56 @@ const trails = [
         </div>
       </div>
       <div class="handbook-links">{sections.map(section => <div><h3>{section}</h3>{docs.filter(doc => doc.data.section === section).map(doc => <a href={docUrl(doc.id)}>{doc.data.title}<span aria-hidden="true">↗</span></a>)}</div>)}</div>
+    </section>
+    <section id="contributors" class="contributors-section" aria-labelledby="contributors-title">
+      <div class="section-heading">
+        <h2 id="contributors-title">贡献者</h2>
+        <p>感谢 {uniqueContributorCount} 位参与母项目与文档站建设的贡献者（构建时自动抓取自 GitHub）。</p>
+      </div>
+      <div class="contributors-groups">
+        {contributorGroups.map(group => (
+          <div class="contributor-group">
+            <div class="contributor-group-header">
+              <h3>{group.label}</h3>
+              <a href={`${group.url}/graphs/contributors`}>
+                {group.repo} <Icon name="external" size={12} />
+              </a>
+            </div>
+            <ul class="contributor-grid" aria-label={`${group.label}贡献者`}>
+              {group.contributors.map(person => {
+                const avatarSrc = person.avatarUrl
+                  ? `${person.avatarUrl}${person.avatarUrl.includes('?') ? '&' : '?'}s=96`
+                  : '';
+                return (
+                  <li>
+                    <a class="contributor-card" href={person.profileUrl}>
+                      <span class="contributor-avatar" aria-hidden="true">
+                        <span class="contributor-initial">{person.login.slice(0, 1).toUpperCase()}</span>
+                        {avatarSrc && (
+                          <img
+                            src={avatarSrc}
+                            alt=""
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                            decoding="async"
+                            referrerpolicy="no-referrer"
+                            data-avatar-fallback
+                          />
+                        )}
+                      </span>
+                      <span class="contributor-info">
+                        <strong>{person.login}</strong>
+                        <span>{person.contributions} 次提交</span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
     <aside class="contribute-note">
       <div class="contribute-main">

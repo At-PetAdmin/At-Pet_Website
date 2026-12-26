@@ -39,6 +39,8 @@ src/pages/docs/v1/[...id].astro  V1 文档静态路由
 src/pages/search.astro       构建时生成的全文搜索（支持按 V2 / V1 / 全部筛选）
 src/pages/404.astro          自定义 404
 src/styles/global.css        Windows 11 / Fluent 2 配色、排版和响应式样式
+scripts/fetch-contributors.mjs 构建前自动抓取母项目与文档站 GitHub 贡献者（失败时回退缓存）
+src/data/contributors.json     贡献者数据快照（由 fetch-contributors.mjs 自动更新）
 scripts/verify-build.mjs     无额外依赖的构建产物检查
 ```
 
@@ -97,6 +99,6 @@ npm run verify
 
 ## 内容来源与许可
 
-现行 V2 文档按 [At-Pet v2.0.1](https://github.com/At-PetAdmin/At-Pet/tree/v2.0.1) 正式版 README、发布说明、本地 API、桌宠格式及 Agent 接入文档整理，并用源码原始版本链接标注依据。WinUI 3 为默认 Windows 客户端，Avalonia 仅作为兼容客户端说明。V1（Qt，最后版本 [v1.4.0](https://github.com/At-PetAdmin/At-Pet/releases/tag/v1.4.0)）历史文档归档在 `src/content/docs-v1/`（基于历史快照并同步至 v1.4.0），可在文档页或搜索页随时切换。后续上游更新需要人工同步，不会在网站构建时请求 GitHub。
+现行 V2 文档按 [At-Pet v2.0.1](https://github.com/At-PetAdmin/At-Pet/tree/v2.0.1) 正式版 README、发布说明、本地 API、桌宠格式及 Agent 接入文档整理，并用源码原始版本链接标注依据。WinUI 3 为默认 Windows 客户端，Avalonia 仅作为兼容客户端说明。V1（Qt，最后版本 [v1.4.0](https://github.com/At-PetAdmin/At-Pet/releases/tag/v1.4.0)）历史文档归档在 `src/content/docs-v1/`（基于历史快照并同步至 v1.4.0），可在文档页或搜索页随时切换。构建时通过 `scripts/fetch-contributors.mjs` 自动从 GitHub API 抓取母项目与文档站贡献者写入 `src/data/contributors.json`（离线或限流时保留现有快照；可通过 `SKIP_CONTRIBUTOR_FETCH=1` 跳过）；文档正文仍需人工同步。
 
 上游文档使用 MIT 许可，其版权与许可原文保存在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。用户提供的 Logo 原图保留在 `public/images/logo.png`，不将其额外授权为 MIT。

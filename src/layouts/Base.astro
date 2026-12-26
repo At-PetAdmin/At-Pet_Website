@@ -64,7 +64,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <slot />
     <footer class="site-footer">
       <a class="footer-brand" href={url()}>At-Pet <span>桌面上的小小陪伴。</span></a>
-      <div><a href={url('upstream-license.txt')}>上游 MIT 许可</a><a href={repository}>GitHub</a><span>用 Astro 构建</span></div>
+      <div><a href={url('#contributors')}>贡献者</a><a href={url('upstream-license.txt')}>上游 MIT 许可</a><a href={repository}>GitHub</a><span>用 Astro 构建</span></div>
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
@@ -119,9 +119,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
           apply();
         }
       });
-      // WinUI 3 Fluent Reveal Highlight: subtle cursor-tracking sheen on interactive cards.
+      // WinUI 3 Fluent Reveal Highlight: GPU-composited cursor sheen on interactive cards.
       if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-        const revealSelector = '.start-card, .search-result, .page-navigation a, .contribute-note';
+        const revealSelector = '.start-card, .search-result, .page-navigation a, .contribute-note, .contributor-card';
         let frame = 0;
         let lastTarget: HTMLElement | null = null;
         let lastX = 0;
@@ -138,11 +138,17 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
             frame = 0;
             if (!lastTarget) return;
             const rect = lastTarget.getBoundingClientRect();
-            lastTarget.style.setProperty('--reveal-x', `${lastX - rect.left}px`);
-            lastTarget.style.setProperty('--reveal-y', `${lastY - rect.top}px`);
+            lastTarget.style.setProperty('--reveal-x', `${Math.round(lastX - rect.left)}px`);
+            lastTarget.style.setProperty('--reveal-y', `${Math.round(lastY - rect.top)}px`);
           });
         }, { passive: true });
       }
+      // Gracefully reveal initials fallback if external contributor avatars cannot load.
+      document.querySelectorAll<HTMLImageElement>('img[data-avatar-fallback]').forEach((img) => {
+        const hideBroken = () => { img.hidden = true; };
+        img.addEventListener('error', hideBroken, { once: true });
+        if (img.complete && img.naturalWidth === 0) hideBroken();
+      });
       const toggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
       const menu = document.querySelector<HTMLElement>('#mobile-nav');
       toggle?.addEventListener('click', () => {
