@@ -13,7 +13,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fafafa" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f3f3" id="theme-color-meta" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -22,7 +23,15 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <link rel="icon" type="image/png" href={url('images/logo.png')} />
     <title>{pageTitle}</title>
     <script is:inline>
-      try { document.documentElement.dataset.theme = localStorage.getItem('at-pet-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+      try {
+        const stored = localStorage.getItem('at-pet-theme');
+        const resolved = stored === 'dark' || stored === 'light'
+          ? stored
+          : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = resolved;
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#202020' : '#f3f3f3');
+      } catch {}
     </script>
   </head>
   <body>
@@ -31,7 +40,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       <div class="header-inner">
         <a class="brand" href={url()} aria-label="At-Pet 文档首页">
           <span class="brand-mark"><img src={url('images/logo.png')} alt="" width="42" height="42" /></span>
-          <span>At-Pet</span><span class="brand-divider"></span><span class="brand-label">文档</span>
+          <span>At-Pet</span><span class="brand-divider" aria-hidden="true"></span><span class="brand-label">文档</span>
         </a>
         <nav class="desktop-nav" aria-label="主导航">
           <a class:list={{ selected: active === 'home' }} href={url()} aria-current={active === 'home' ? 'page' : undefined}>首页</a>
@@ -39,10 +48,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
           <a href={`${repository}/releases/latest`}>下载</a>
         </nav>
         <div class="header-actions">
-          <a class="search-trigger" href={url('search/')} aria-label="搜索文档"><Icon name="search" size={17} /><span>搜索文档</span><kbd>Ctrl K</kbd></a>
-          <button class="icon-button" id="theme-toggle" aria-label="切换深色模式" title="切换明暗主题"><Icon name="sun" /></button>
-          <a class="icon-button github-link" href={repository} aria-label="在 GitHub 查看 At-Pet" title="GitHub"><Icon name="github" /></a>
-          <button class="icon-button mobile-menu-toggle" aria-label="打开导航" aria-controls="mobile-nav" aria-expanded="false"><Icon name="menu" /></button>
+          <a class="search-trigger" href={url('search/')} aria-label="搜索文档"><Icon name="search" size={16} /><span>搜索文档</span><kbd>Ctrl K</kbd></a>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换明暗主题">
+            <span class="theme-icon theme-icon-moon"><Icon name="moon" size={17} /></span>
+            <span class="theme-icon theme-icon-sun"><Icon name="sun" size={17} /></span>
+          </button>
+          <a class="icon-button github-link" href={repository} aria-label="在 GitHub 查看 At-Pet" title="GitHub"><Icon name="github" size={18} /></a>
+          <button class="icon-button mobile-menu-toggle" type="button" aria-label="打开导航" aria-controls="mobile-nav" aria-expanded="false"><Icon name="menu" size={18} /></button>
         </div>
       </div>
       <nav id="mobile-nav" class="mobile-nav" aria-label="移动端主导航" hidden>
@@ -56,16 +68,81 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
+      const themeMeta = document.querySelector<HTMLMetaElement>('#theme-color-meta');
+      const colorSchemeQuery = matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(theme: 'light' | 'dark') {
+        document.documentElement.dataset.theme = theme;
+        themeMeta?.setAttribute('content', theme === 'dark' ? '#202020' : '#f3f3f3');
+        themeButton?.setAttribute('aria-label', theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+      }
       function updateThemeLabel() {
-        themeButton?.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+        const isDark = document.documentElement.dataset.theme === 'dark'
+          || (!document.documentElement.dataset.theme && colorSchemeQuery.matches);
+        themeMeta?.setAttribute('content', isDark ? '#202020' : '#f3f3f3');
+        themeButton?.setAttribute('aria-label', isDark ? '切换浅色模式' : '切换深色模式');
       }
       updateThemeLabel();
-      themeButton?.addEventListener('click', () => {
-        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = theme;
-        try { localStorage.setItem('at-pet-theme', theme); } catch {}
-        updateThemeLabel();
+      colorSchemeQuery.addEventListener('change', (event) => {
+        let hasStored = false;
+        try { hasStored = Boolean(localStorage.getItem('at-pet-theme')); } catch {}
+        if (!hasStored) applyTheme(event.matches ? 'dark' : 'light');
       });
+      themeButton?.addEventListener('click', () => {
+        const currentIsDark = document.documentElement.dataset.theme === 'dark'
+          || (!document.documentElement.dataset.theme && colorSchemeQuery.matches);
+        const theme = currentIsDark ? 'light' : 'dark';
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const apply = () => {
+          applyTheme(theme);
+          try { localStorage.setItem('at-pet-theme', theme); } catch {}
+        };
+        if (!reduceMotion && 'startViewTransition' in document && themeButton) {
+          const rect = themeButton.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+          const radius = Math.hypot(
+            Math.max(x, innerWidth - x),
+            Math.max(y, innerHeight - y),
+          );
+          const root = document.documentElement;
+          root.dataset.themeTransition = 'true';
+          root.style.setProperty('--theme-x', `${x}px`);
+          root.style.setProperty('--theme-y', `${y}px`);
+          root.style.setProperty('--theme-r', `${radius}px`);
+          const transition = (document as Document & {
+            startViewTransition: (cb: () => void) => { finished: Promise<void> };
+          }).startViewTransition(apply);
+          transition.finished.finally(() => {
+            delete root.dataset.themeTransition;
+          });
+        } else {
+          apply();
+        }
+      });
+      // WinUI 3 Fluent Reveal Highlight: subtle cursor-tracking sheen on interactive cards.
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        const revealSelector = '.start-card, .search-result, .page-navigation a, .contribute-note';
+        let frame = 0;
+        let lastTarget: HTMLElement | null = null;
+        let lastX = 0;
+        let lastY = 0;
+        document.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse') return;
+          const target = (event.target as Element | null)?.closest<HTMLElement>(revealSelector) || null;
+          if (!target) return;
+          lastTarget = target;
+          lastX = event.clientX;
+          lastY = event.clientY;
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!lastTarget) return;
+            const rect = lastTarget.getBoundingClientRect();
+            lastTarget.style.setProperty('--reveal-x', `${lastX - rect.left}px`);
+            lastTarget.style.setProperty('--reveal-y', `${lastY - rect.top}px`);
+          });
+        }, { passive: true });
+      }
       const toggle = document.querySelector<HTMLButtonElement>('.mobile-menu-toggle');
       const menu = document.querySelector<HTMLElement>('#mobile-nav');
       toggle?.addEventListener('click', () => {

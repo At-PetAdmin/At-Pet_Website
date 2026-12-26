@@ -3,7 +3,7 @@ title: 语录包
 description: 为单只桌宠、整个宠物库或素材包设置语录。
 section: 桌宠指南
 order: 7
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/pets.md
 ---
 
 ## 全局与独立语录

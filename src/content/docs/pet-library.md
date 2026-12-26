@@ -3,7 +3,7 @@ title: 宠物库与导入
 description: 新版桌宠库可预览动作、导入素材与独立语录。
 section: 桌宠指南
 order: 5
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/pets.md
 ---
 
 ## 准备素材

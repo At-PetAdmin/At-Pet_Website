@@ -3,7 +3,7 @@ title: 日常互动
 description: 新版 WinUI 客户端的拖动、桌宠菜单、任务与权限交互。
 section: 桌宠指南
 order: 4
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/README_CN.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/README_CN.md
 ---
 
 ## 基本操作

@@ -3,7 +3,7 @@ title: 认识 At-Pet
 description: 认识 At-Pet 2.0：Windows 桌宠、Agent 状态与新版桌面架构。
 section: 开始使用
 order: 1
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/README_CN.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/README_CN.md
 ---
 
 ## 它能陪你做什么
@@ -14,8 +14,8 @@ At-Pet 2.0 是使用 C# 15、.NET 11 和 WinUI 3 构建的 Windows 桌宠。桌�
 
 ## 先带一只回家
 
-1. 前往 [下载与安装](../installation/)，选择 x64（amd64）或 ARM64。
-2. 完整解压后启动 `AtPet.exe`；使用安装版时，按照其安装向导操作。
+1. 前往 [下载与安装](../installation/)，选择 x64（amd64）或 ARM64 安装程序。
+2. 双击安装到当前账户（默认 `%LOCALAPPDATA%\Programs\At-Pet`），然后从开始菜单启动 **At-Pet**。
 3. 在桌宠右键菜单或托盘打开设置。参考 [日常互动](../interaction/)。
 
 ## 换成喜欢的模样
@@ -30,6 +30,6 @@ At-Pet 2.0 是使用 C# 15、.NET 11 和 WinUI 3 构建的 Windows 桌宠。桌�
 
 ## 版本与平台
 
-本网站主要说明 **2.0.0 Windows 正式版**。兼容 Windows 10 / 11；Windows 10 目前仅在最终版本 22H2 上进行了测试，其他 Windows 10 版本尚未验证。正式版提供 x64 和 ARM64，macOS 的窗口、原生集成和发布工作仍由 [Issue #50](https://github.com/At-PetAdmin/At-Pet/issues/50) 跟踪，并非已经发布。保留的 Avalonia 兼容客户端见 [构建与贡献](../development/)。
+本网站主要说明 **2.0.1 Windows 正式版**。兼容 Windows 10 / 11；Windows 10 目前仅在最终版本 22H2 上进行了测试，其他 Windows 10 版本尚未验证。正式版提供 x64 和 ARM64 安装程序，macOS 的窗口、原生集成和发布工作仍由 [Issue #50](https://github.com/At-PetAdmin/At-Pet/issues/50) 跟踪，并非已经发布。保留的 Avalonia 兼容客户端见 [构建与贡献](../development/)。
 
-At-Pet 使用 [MIT 许可证](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/LICENSE)。内置 Octocat 桌宠为同人作品，与 GitHub 无关。具体行为以 [对应版本的上游文档](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/README_CN.md) 为准。
+At-Pet 使用 [MIT 许可证](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/LICENSE)。内置 Octocat 桌宠为同人作品，与 GitHub 无关。具体行为以 [对应版本的上游文档](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/README_CN.md) 为准。

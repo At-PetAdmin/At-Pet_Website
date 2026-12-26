@@ -3,7 +3,7 @@ title: 本地 API
 description: 2.0 本地 API 的认证、事件、状态及权限轮询契约。
 section: Agent 与开发
 order: 9
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/local-api.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/local-api.md
 ---
 
 ## 地址与访问限制
@@ -86,4 +86,4 @@ POST /agent/permission 携带 sessionId、toolName 等返回 202 和 requestId�
 | 413 / 415 / 408 | 请求过大、非 JSON、超时 |
 | 429 | 太多连接流、开放请求或未处理桌宠指令 |
 
-详细限制、兼容路由和边界条件请以 [2.0.0 上游契约](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/local-api.md) 为准。
+详细限制、兼容路由和边界条件请以 [2.0.1 上游契约](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/local-api.md) 为准。

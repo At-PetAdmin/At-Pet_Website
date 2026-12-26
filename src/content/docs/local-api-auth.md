@@ -3,7 +3,7 @@ title: 本地 API 鉴权
 description: 2.0 默认 Bearer 密钥、隔离规则、新版桥接与排查。
 section: Agent 与开发
 order: 10
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/local-api.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/local-api.md
 ---
 
 ## 默认鉴权
@@ -54,4 +54,4 @@ Invoke-RestMethod http://127.0.0.1:8765/agent -Headers $headers
 - 请求消失：等待答复的发送端需同一密钥至少每 5 秒轮询一次。
 - 密钥文件损坏：先关闭程序并备份；不要随意删除或关闭鉴权。重新签发后需检查接入。
 
-密钥用于分隔 Agent 与 Windows 用户，不防范以当前用户身份运行的恶意程序。不要把 API 端口转发到网络。完整契约见 [本地 API](../local-api/) 和 [上游说明](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/local-api.md)。
+密钥用于分隔 Agent 与 Windows 用户，不防范以当前用户身份运行的恶意程序。不要把 API 端口转发到网络。完整契约见 [本地 API](../local-api/) 和 [上游说明](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/local-api.md)。

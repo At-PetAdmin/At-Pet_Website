@@ -3,7 +3,7 @@ title: Agent 接入
 description: 使用 2.0 桥接程序、插件、MCP 或 HTTP 接入 Agent。
 section: Agent 与开发
 order: 8
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/integrations.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/integrations.md
 ---
 
 ## 选择接入方式
@@ -19,9 +19,9 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/integrations.md
 | Xiaomi MiMoAgent | 使用桥接命令启动 |
 | Antigravity、Gemini CLI、Grok Build、Windsurf | MCP 或本地 API |
 
-连接会保留其他配置，并在原配置附近创建备份，不直接写入密钥。完成后重启 Agent。Claude Code 需 2.1.335 或更高版本以兼容 Interrupt；Codex 需在 `/hooks` 中确认新增 At-Pet 钩子。
+连接会保留其他配置，并在原配置附近创建备份，不直接写入密钥。完成后重启 Agent。Claude Code 需 2.1.335 或更高版本以兼容 `Interrupt`；OpenAI Codex 若此前已接入，请重新连接一次，重启 Codex 后在 `/hooks` 中确认并信任新增的 `Interrupt` 钩子。对于同一个 Codex `turn_id`，At-Pet 只记录先收到的 `Stop`（完成）或 `Interrupt`（取消）结果；拒绝或中断单次工具调用不会结束整轮任务，`SessionEnd` 只断开会话。
 
-手动整合不同 Agent 时，使用应用“复制”得到实际路径和端口，避免覆盖已有 hooks。详细配置与示例见 [上游接入指南](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/integrations.md#adding-the-hooks-yourself)。
+手动整合不同 Agent 时，使用应用“复制”得到实际路径和端口，避免覆盖已有 hooks。详细配置与示例见 [上游接入指南](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/integrations.md#adding-the-hooks-yourself)。
 
 ## 本地桥接
 
@@ -63,6 +63,8 @@ Invoke-RestMethod http://127.0.0.1:8765/health
 
 支持 hook 或插件回传的 Agent 可在桌宠处显示“允许一次 / 拒绝”。关闭窗口按拒绝处理；At-Pet 不可用或关闭权限转发时应回退至 Agent 原生交互。拒绝一个工具不会结束整轮任务。
 
-## 从旧版本迁移
+## 断开与从旧版本迁移
 
-重新连接 OpenCode，MiMo Code 插件也建议更新。普通 hook 改为 atpet-bridge；旧 Node 发送端仍保留协议兼容，但不要同时启用旧插件和新 hooks，否则会重复上报。端口改变后重新连接或复制配置。
+如需断开，移除包含 `atpet-bridge` 的 hook，或删除 At-Pet 写入的文件（GitHub Copilot 的 `atpet.json`，OpenCode 的 `at-pet.ts` 与 `client-auth.mjs`，MiMo Code 的 `at-pet.js` 与 `at-pet-client-auth.mjs`）。
+
+重新连接 OpenCode 与 MiMo Code 插件以获取更新。普通 hook 改为 `atpet-bridge`；旧 Node 发送端仍保留协议兼容，但“连接”无法检测 Agent 内部安装的插件（如 Claude Code、Codex、WorkBuddy 或 GitHub Copilot 的 `copilot plugin uninstall at-pet-copilot`），请移除旧插件以免重复上报。端口改变后重新连接或复制配置。

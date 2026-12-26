@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DocPage from '../../../layouts/DocPage.astro';
+import { getDocs } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const docs = await getDocs('v1');
+  const v2Ids = (await getDocs('v2')).map(item => item.id);
+  return docs.map(doc => ({ params: { id: doc.id }, props: { doc, docs, v2Ids } }));
+}
+
+interface Props {
+  doc: CollectionEntry<'docsV1'>;
+  docs: CollectionEntry<'docsV1'>[];
+  v2Ids: string[];
+}
+
+const { doc, docs, v2Ids } = Astro.props;
+---
+<DocPage doc={doc} docs={docs} version="v1" otherVersionDocIds={v2Ids} />

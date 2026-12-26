@@ -3,7 +3,7 @@ title: 动画与 pet.json
 description: 2.0 兼容 pet.json 的精灵表、动画、方向与帧率配置。
 section: 桌宠指南
 order: 6
-source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md
+source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/pets.md
 ---
 
 ## 一个基础配置
@@ -60,4 +60,4 @@ source: https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md
 
 支持 spriteSheet、frameWidth / frameHeight、pokeQuotes 等旧字段；row_counts 的固定顺序为 idle、walk、sleep、thinking、work、review、error、done、cancelled、tool、interact、permission。2.0 不再使用 animationGroups（例如 rest 轮换组）。新素材优先采用具名 animations。
 
-可在桌宠库预览并设置不同动作的帧率；示例与限制参见 [上游宠物格式](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.0/docs/pets.md)。
+可在桌宠库预览并设置不同动作的帧率；示例与限制参见 [上游宠物格式](https://github.com/At-PetAdmin/At-Pet/blob/v2.0.1/docs/pets.md)。
